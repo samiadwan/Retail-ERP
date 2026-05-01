@@ -1,0 +1,62 @@
+.inventory-page {
+  padding: 1rem;
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+.inventory-card {
+  padding-bottom: 0.5rem;
+}
+
+.table-wrap {
+  padding-top: 0.5rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.inventory-table {
+  width: 100%;
+  min-width: 36rem;
+}
+
+.state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 8rem;
+  margin: 0;
+  font: var(--mat-sys-body-medium);
+}
+
+.state--empty {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.stock-chip.stock-chip--out {
+  --mdc-chip-elevated-container-color: color-mix(
+    in srgb,
+    var(--mat-sys-error) 16%,
+    var(--mat-sys-surface)
+  );
+  --mdc-chip-label-text-color: var(--mat-sys-error);
+}
+
+.stock-chip.stock-chip--low {
+  --mdc-chip-elevated-container-color: color-mix(
+    in srgb,
+    #b45309 18%,
+    var(--mat-sys-surface)
+  );
+  --mdc-chip-label-text-color: #92400e;
+}
+
+.stock-chip.stock-chip--ok {
+  --mdc-chip-elevated-container-color: color-mix(
+    in srgb,
+    #15803d 16%,
+    var(--mat-sys-surface)
+  );
+  --mdc-chip-label-text-color: #166534;
+}

@@ -1,0 +1,80 @@
+.pos-page {
+  padding: 1rem;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.pos-card {
+  padding-bottom: 0.5rem;
+}
+
+.pos-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.full-width {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.qty-field {
+  flex: 0 0 8rem;
+}
+
+.pos-summary {
+  padding-top: 0;
+}
+
+.summary-heading {
+  margin: 0 0 0.75rem;
+  font: var(--mat-sys-title-medium);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0;
+}
+
+.summary-grid dt {
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+  font-weight: 500;
+}
+
+.summary-grid dd {
+  margin: 0;
+}
+
+.summary-grid .total {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.pos-hint {
+  font: var(--mat-sys-body-medium);
+}
+
+.pos-hint.warn {
+  color: var(--mat-sys-error);
+}
+
+.pos-actions {
+  padding: 0.5rem 1rem 1rem;
+}
+
+.pos-actions button {
+  min-width: 10rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-spinner {
+  display: inline-block;
+}

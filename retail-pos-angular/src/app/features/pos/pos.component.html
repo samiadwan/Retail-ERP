@@ -1,0 +1,71 @@
+<div class="pos-page">
+  <mat-card class="pos-card" appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>Sale entry</mat-card-title>
+      <mat-card-subtitle>Scan or type a barcode, set quantity, then record the sale.</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content class="pos-fields">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Barcode</mat-label>
+        <input
+          matInput
+          autocomplete="off"
+          placeholder="e.g. from product label"
+          [value]="barcode()"
+          (input)="onBarcodeInput($event)"
+        />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="qty-field">
+        <mat-label>Quantity</mat-label>
+        <input
+          matInput
+          type="number"
+          min="1"
+          step="1"
+          [value]="quantity()"
+          (input)="onQuantityInput($event)"
+        />
+      </mat-form-field>
+    </mat-card-content>
+
+    @if (selectedProduct(); as prod) {
+      <mat-card-content class="pos-summary">
+        <h3 class="summary-heading">Line</h3>
+        <dl class="summary-grid">
+          <dt>Product</dt>
+          <dd>{{ prod.name }}</dd>
+          <dt>Unit price</dt>
+          <dd>{{ prod.price | number: '1.2-2' }}</dd>
+          <dt>Stock on hand</dt>
+          <dd>{{ prod.stockQuantity }}</dd>
+          <dt>Line total</dt>
+          <dd class="total">{{ totalPrice() | number: '1.2-2' }}</dd>
+        </dl>
+      </mat-card-content>
+    } @else if (barcode().trim()) {
+      <mat-card-content class="pos-hint warn">
+        No product matches barcode “{{ barcode().trim() }}”.
+      </mat-card-content>
+    }
+
+    <mat-card-actions class="pos-actions">
+      <button
+        mat-flat-button
+        color="primary"
+        type="button"
+        (click)="submitSale()"
+        [disabled]="
+          loading() || submitting() || !selectedProduct() || quantity() < 1
+        "
+      >
+        @if (submitting()) {
+          <mat-spinner diameter="20" class="btn-spinner" />
+        } @else {
+          Record sale
+        }
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>

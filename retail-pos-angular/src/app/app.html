@@ -1,0 +1,29 @@
+<mat-toolbar color="primary">
+  <span class="brand">{{ title() }}</span>
+  <span class="toolbar-spacer"></span>
+  <nav class="nav-links" aria-label="Main">
+    <a
+      mat-button
+      routerLink="/pos"
+      routerLinkActive="is-active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      >POS</a
+    >
+    <a
+      mat-button
+      routerLink="/inventory"
+      routerLinkActive="is-active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      >Inventory</a
+    >
+    <a
+      mat-button
+      routerLink="/sync"
+      routerLinkActive="is-active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      >Sync</a
+    >
+  </nav>
+</mat-toolbar>
+
+<router-outlet />
